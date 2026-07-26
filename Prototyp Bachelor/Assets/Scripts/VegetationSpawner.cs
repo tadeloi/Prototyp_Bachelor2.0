@@ -74,9 +74,6 @@ public class VegetationSpawner : MonoBehaviour
 
     void SpawnObject(Vector3 spawnPoint)
     {
-
-        SpawnTree(spawnPoint);
-        /*
         int j = Random.Range(1, 20);
 
         if (j <= 5)
@@ -87,7 +84,6 @@ public class VegetationSpawner : MonoBehaviour
             SpawnGrass(spawnPoint);
         else if (j > 15)
             SpawnTree(spawnPoint);
-            */
     }
 
     void SpawnTree(Vector3 spawnPoint)
@@ -95,15 +91,7 @@ public class VegetationSpawner : MonoBehaviour
         int k = Random.Range(0, treePrefabs.Length);
         //Debug.Log("Trying to spawn Tree of Type: " + k);
         Quaternion randomRotation = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
-        if (k == 0)
-        {
-            spawnPoint.y -= 1.5f;
-        }
-        else
-        {
-            spawnPoint.y -= 2f;
-        }
-
+        spawnPoint.y -= 1.5f;
         GameObject spawned = Instantiate(treePrefabs[k], spawnPoint, randomRotation, parent: landschaft.transform);
         FixTreeBushTags(spawned, "Tree", k);
     }
