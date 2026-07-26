@@ -56,7 +56,7 @@ public class PlayerCam : MonoBehaviour
         transform.rotation = Quaternion.Euler(xRotation, yRotation, 0f);
         orientation.rotation = Quaternion.Euler(0f, yRotation, 0f);
 
-        playerFlashlight.rotation = Quaternion.Euler(orientation.rotation.eulerAngles.x, orientation.rotation.eulerAngles.y, orientation.rotation.eulerAngles.z);
+        playerFlashlight.rotation = Quaternion.Euler(playerFlashlight.rotation.eulerAngles.x, playerFlashlight.rotation.eulerAngles.y, playerFlashlight.rotation.eulerAngles.z);
 
     }
 }
